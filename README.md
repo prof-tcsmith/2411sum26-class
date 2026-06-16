@@ -6,22 +6,24 @@ run unchanged in Google Colab or any Jupyter environment.
 
 ## How the notebooks use this repo
 
-Each notebook defines a base URL and reads a file from it with `pandas.read_csv`:
+Each notebook points `DATA_URL` at its week folder, then reads files by name with
+`pandas.read_csv`:
 
 ```python
 import pandas as pd
 
-DATA_URL = "https://raw.githubusercontent.com/prof-tcsmith/2411sum26-class/main/data"
+DATA_URL = "https://raw.githubusercontent.com/prof-tcsmith/2411sum26-class/main/data/week05"
 
-stores = pd.read_csv(f"{DATA_URL}/week05/stores.csv")
+stores = pd.read_csv(f"{DATA_URL}/stores.csv")
 stores.head()
 ```
 
-Any file here can be read the same way — swap in the week folder and file name.
+Any file here loads the same way — set `DATA_URL` to the right week folder and
+read the file by name.
 
 ## Layout
 
-```
+```text
 data/
   week04/   From Arrays to DataFrames (NumPy essentials → pandas foundations)
     store_revenue.csv      lecture demo — store, region, revenue, staff
